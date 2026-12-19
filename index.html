@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PAVIN's 1st Birthday Invitation</title>
+  <meta property="og:title" content="Pavin's 1st Birthday & First Lohri Celebration" />
+<meta property="og:description" content="Tap the card to open your special invitation!" />
+<meta property="og:image" content="C:\Users\RAHUL SONI\Desktop\Birthday_invitation\photos\Gemini_Generated_Image_710d07fc96f7d173.png" />
+<meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2942;
+      --navy-deep: #091a2b;
+      --sky: #e8f1f8;
+      --cream: #faf8f5;
+      --gold: #c9a84c;
+      --gold-light: #e5cf8b;
+      --text: #22303c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: var(--cream);
+      background-image:
+        linear-gradient(180deg, rgba(250, 248, 245, 0.55) 0%, rgba(232, 241, 248, 0.45) 55%, rgba(250, 248, 245, 0.62) 100%),
+        url("photos/background.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    body.locked { overflow: hidden; height: 100vh; }
+
+    /* ---- 1. 3D OPENING BOOK COVER ---- */
+    #cover-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at center, #eef5fb 0%, #d4e4f2 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #cover-screen.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .book-wrapper {
+      position: relative;
+      width: 260px;
+      height: 360px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+
+    .book-wrapper:hover { transform: scale(1.03); }
+
+    .book-cover {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(180deg, rgba(250, 248, 245, 0.32) 0%, rgba(250, 248, 245, 0.5) 100%),
+        url("photos/download.jpg");
+      background-size: cover;
+      background-position: center;
+      border-radius: 6px 14px 14px 6px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 22px 45px rgba(9, 26, 43, 0.25), inset 0 0 0 8px rgba(201, 168, 76, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 44px 24px 24px;
+      transform-origin: left center;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+    }
+
+    .book-wrapper.opening .book-cover {
+      transform: rotateY(-135deg);
+    }
+
+    .cover-sub {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--navy);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .cover-year {
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #8c6d1f;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .tap-hint {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 1.6s infinite;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--navy);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.65; }
+    }
+
+    /* ---- MAIN PAGE SECTIONS ---- */
+    section {
+      position: relative;
+      padding: 64px 20px;
+      max-width: 480px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+
+    /* ---- 2. HERO SECTION ---- */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .arch-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      min-height: 490px;
+      border-radius: 170px 170px 18px 18px;
+      border: 1.5px solid var(--gold);
+      padding: 46px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 20px 50px rgba(15, 41, 66, 0.12);
+    }
+
+    .arch-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.16;
+      filter: blur(2px);
+      transform: scale(1.05);
+      animation: slowZoom 14s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.18); }
+    }
+
+    .arch-content { position: relative; z-index: 1; }
+
+    .medallion {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .baby-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: var(--navy);
+      margin: 12px 0 8px;
+      line-height: 1.1;
+    }
+
+    .parents-line {
+      font-size: 13px;
+      color: #364552;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .invite-line {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+
+    .scroll-cue {
+      margin-top: 26px;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: var(--navy);
+      font-weight: 600;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* ---- 3. PULL TO REVEAL SCROLL ---- */
+    .scroll-widget {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .scroll-rod {
+      width: 280px;
+      height: 18px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #9d7d2f, var(--gold-light), #9d7d2f);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      position: relative;
+      z-index: 3;
+    }
+
+    .scroll-paper {
+      width: 256px;
+      max-height: 0;
+      overflow: hidden;
+      background: #fffdf9;
+      border-left: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+      box-shadow: inset 0 0 18px rgba(201,168,76,0.15);
+      transition: max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1), padding 0.6s ease;
+    }
+
+    .scroll-paper.revealed {
+      max-height: 280px;
+      padding: 26px 18px;
+    }
+
+    .reveal-day {
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .reveal-date {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      color: var(--navy);
+      line-height: 1;
+      margin: 8px 0 4px;
+    }
+
+    .reveal-month {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--navy);
+    }
+
+    .reveal-meta {
+      font-size: 12px;
+      color: #516170;
+      margin-top: 10px;
+    }
+
+    .tassel-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: -2px;
+      transition: transform 0.25s ease;
+    }
+
+    .tassel-cord {
+      width: 3px;
+      height: 36px;
+      background: var(--gold);
+    }
+
+    .tassel-bead {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--gold);
+    }
+
+    .tassel-fringe {
+      font-size: 26px;
+      color: var(--navy);
+      margin-top: -6px;
+      line-height: 1;
+    }
+
+    .tassel-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #4f6172;
+      background: rgba(255,255,255,0.92);
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(201,168,76,0.4);
+    }
+
+    .countdown {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cd-box {
+      background: var(--navy);
+      color: #fff;
+      min-width: 64px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+    }
+
+    .cd-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .cd-lbl {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* ---- 4. SWIPEABLE EVENT CARDS ---- */
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 10px 8px 24px;
+      scrollbar-width: none;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .event-card {
+      flex: 0 0 82%;
+      scroll-snap-align: center;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      border: 1px solid rgba(201,168,76,0.45);
+      padding: 28px 20px;
+      box-shadow: 0 14px 32px rgba(15, 41, 66, 0.08);
+    }
+
+    .event-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 14px;
+    }
+
+    .event-time {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .event-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--navy);
+      margin: 8px 0 6px;
+    }
+
+    .event-place {
+      font-size: 13px;
+      color: #526270;
+    }
+
+    /* ---- 5. PHOTO CAROUSEL ---- */
+    .photo-card {
+      flex: 0 0 80%;
+      scroll-snap-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 10px 10px 16px;
+      border-radius: 16px;
+      box-shadow: 0 12px 26px rgba(15,41,66,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #dce8f2;
+      display: block;
+    }
+
+    .photo-caption {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--navy);
+      margin-top: 10px;
+    }
+
+    /* ---- 6. LOCATION CARD ---- */
+    .map-card {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid rgba(201,168,76,0.45);
+      box-shadow: 0 14px 32px rgba(15,41,66,0.08);
+    }
+
+    .map-visual {
+      height: 150px;
+      border-radius: 14px;
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.55)),
+        url("photos/Minimal%20Pink%20Heart%20Flight%20Path.png");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      border: 1px dashed var(--gold);
+      cursor: pointer;
+    }
+
+    .map-pin { font-size: 38px; animation: bounce 1.8s infinite; }
+
+    .venue-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .venue-address {
+      font-size: 13px;
+      color: #556574;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary, .btn-outline {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: 1.5px solid var(--navy);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
+    /* ---- 7. CLOSING ---- */
+    footer {
+      text-align: center;
+      padding: 36px 20px 80px;
+      color: var(--navy);
+    }
+
+    footer h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    /* ---- FLOATING MUSIC BUTTON ---- */
+    #music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      cursor: pointer;
+      z-index: 900;
+      display: none;
+    }
+
+    /* ---- CONFETTI CANVAS ---- */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 950;
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- AUDIO -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="song/BTS_(방탄소년단)_'Butter_(feat._Megan_Thee_Stallion)'_Official_Visualizer.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="music-btn" title="Play / Pause Music">♪</button>
+
+  <!-- 1. 3D OPENING BOOK -->
+  <div id="cover-screen">
+    <div class="book-wrapper" id="book-btn">
+      <div class="book-cover">
+        <div class="cover-sub">You're Invited To</div>
+        <div class="cover-title" id="cover-name">PAVIN's<br/>1st Birthday</div>
+        <div class="cover-year" id="cover-year">2027</div>
+      </div>
+    </div>
+    <div class="tap-hint">
+      <div class="pulse-dot"></div>
+      <span>Tap the book to open</span>
+    </div>
+  </div>
+
+  <!-- 2. HERO SECTION -->
+  <section id="hero">
+    <div class="arch-frame">
+      <div class="arch-bg" id="hero-bg"></div>
+      <div class="arch-content">
+        <div class="medallion">⭐</div>
+        <div class="kicker">Turning One!</div>
+        <h1 class="baby-name" id="baby-name">PAVIN</h1>
+        <div class="parents-line" id="parents-line">
+          Beloved son of<br/>
+          <strong>Ankit Bathla & Seema Bathla</strong>
+        </div>
+        <div class="invite-line">
+          Come celebrate our little prince's very first birthday!
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">SCROLL ↓</div>
+  </section>
+
+  <!-- 3. PULL TO REVEAL DATE -->
+  <section id="save-the-date">
+    <div class="kicker">Save the Date</div>
+    <h2 class="section-title">Pull to Reveal</h2>
+
+    <div class="scroll-widget">
+      <div class="scroll-rod"></div>
+      <div class="scroll-paper" id="scroll-paper">
+        <div class="reveal-day" id="event-day">Saturday</div>
+        <div class="reveal-date" id="event-date-num">13</div>
+        <div class="reveal-month" id="event-month-year">February 2027</div>
+        <div class="reveal-meta" id="event-time-venue">6:00 PM onwards • The Saffron Anandamvillas</div>
+      </div>
+      <div class="scroll-rod"></div>
+      <button class="tassel-btn" id="tassel-btn" aria-label="Pull tassel to reveal date">
+        <div class="tassel-cord"></div>
+        <div class="tassel-bead"></div>
+        <div class="tassel-fringe">⟰</div>
+      </button>
+      <div class="tassel-hint" id="tassel-hint">Tap the tassel to unroll</div>
+    </div>
+
+    <div class="countdown">
+      <div class="cd-box"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl">Hrs</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-lbl">Min</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-lbl">Sec</span></div>
+    </div>
+  </section>
+
+  <!-- 4. SWIPEABLE PARTY SCHEDULE -->
+  <section id="schedule">
+    <div class="kicker">Party Timeline</div>
+    <h2 class="section-title">Celebration Schedule</h2>
+    <div class="carousel-track" id="events-track"></div>
+  </section>
+
+  <!-- 5. SWIPEABLE PHOTO CAROUSEL -->
+  <section id="memories">
+    <div class="kicker">First Year Journey</div>
+    <h2 class="section-title">Little Moments (1 – 12 Months)</h2>
+    <div class="carousel-track" id="photos-track"></div>
+  </section>
+
+  <!-- 6. LOCATION -->
+  <section id="location">
+    <div class="kicker">Location</div>
+    <h2 class="section-title">How to Reach</h2>
+    <div class="map-card">
+      <div class="map-visual" id="map-visual">
+        <div class="map-pin">📍</div>
+        <div style="font-size:12px; font-weight:600; color:var(--navy); margin-top:6px;">Tap to open in Google Maps</div>
+      </div>
+      <div class="venue-name" id="venue-name">The Saffron Anandamvillas</div>
+      <div class="venue-address" id="venue-address">The Saffron Anandamvillas</div>
+      <a class="btn-primary" id="directions-btn" href="https://maps.app.goo.gl/psvVwqLxAFvd2gqr9?g_st=aw" target="_blank" rel="noopener noreferrer">Get Directions</a>
+      <button class="btn-outline" id="copy-btn">Copy Address</button>
+    </div>
+  </section>
+
+  <!-- 7. CLOSING -->
+  <footer>
+    <div class="medallion">🎂</div>
+    <h3>Can't Wait to Celebrate!</h3>
+    <p id="closing-line" style="font-size:14px; color:#526270;">With love, the Bathla Family</p>
+  </footer>
+
+  <script>
+    // ====================================================
+    //  ✏️ EDIT YOUR DETAILS HERE
+    // ====================================================
+    const CONFIG = {
+      babyName: "PAVIN",
+      fatherName: "Ankit Bathla",
+      motherName: "Seema Bathla",
+      closingLine: "With love, the Bathla Family",
+
+      // Date & Time (ISO format for live countdown)
+      eventISO: "2027-01-10T18:00:00",
+      eventDay: "Sunday",
+      eventDateNum: "10",
+      eventMonthYear: "January 2027",
+      eventTimeSummary: "7:00 PM onwards • The Saffron Anandamvillas",
+
+      // Venue & Location
+      venueName: "The Saffron Anandamvillas",
+      venueAddress: "The Saffron Anandamvillas",
+      googleMapsLink: "https://maps.app.goo.gl/psvVwqLxAFvd2gqr9?g_st=aw",
+
+      // Photos (inside "photos" folder next to index.html)
+      heroBackgroundPhoto: "photos/background.jpg",
+      photos: [
+        { src: "photos/WhatsApp Image 2026-12-19 at 7.46.38 PM.jpeg", caption: "Month 1 • Hello World" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 7.50.40 PM.jpeg", caption: "Month 2 • First Coos" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 7.52.46 PM.jpeg", caption: "Month 3 • Big Smiles" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 7.56.56 PM.jpeg", caption: "Month 4 • Rolling Around" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 8.00.51 PM.jpeg", caption: "Month 5 • Giggles & Kicks" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 8.03.40 PM - Copy.jpeg", caption: "Month 6 • Halfway to One" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 8.05.46 PM - Copy.jpeg", caption: "Month 7 • Sitting Tall" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 8.09.03 PM.jpeg", caption: "Month 8 • Curious Explorer" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 8.12.06 PM.jpeg", caption: "Month 9 • Crawling Pro" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 8.16.18 PM.jpeg", caption: "Month 10 • Tiny Steps" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 8.19.54 PM.jpeg", caption: "Month 11 • Almost One!" },
+        { src: "photos/WhatsApp Image 2026-12-19 at 8.22.01 PM.jpeg", caption: "Month 12 • Turning One!" }
+      ],
+
+      // Party Schedule Cards
+      events: [
+        { icon: "🎈", time: "6:00 PM", title: "Welcome & Games", place: "Garden Lawn" },
+        { icon: "🎂", time: "7:30 PM", title: "Cake Cutting", place: "Main Stage" },
+        { icon: "🍽️", time: "8:15 PM", title: "Dinner & Dance", place: "Banquet Hall" }
+      ]
+    };
+
+    // ---- Populate Content ----
+    document.title = `${CONFIG.babyName}'s 1st Birthday Invitation`;
+    document.getElementById("cover-name").innerHTML = `${CONFIG.babyName}'s<br/>1st Birthday`;
+    document.getElementById("cover-year").textContent = CONFIG.eventMonthYear.split(" ").pop();
+    document.getElementById("baby-name").textContent = CONFIG.babyName;
+    document.getElementById("parents-line").innerHTML = `Beloved son of<br/><strong>${CONFIG.fatherName} & ${CONFIG.motherName}</strong>`;
+    document.getElementById("hero-bg").style.backgroundImage = `url('${CONFIG.heroBackgroundPhoto}')`;
+    document.getElementById("event-day").textContent = CONFIG.eventDay;
+    document.getElementById("event-date-num").textContent = CONFIG.eventDateNum;
+    document.getElementById("event-month-year").textContent = CONFIG.eventMonthYear;
+    document.getElementById("event-time-venue").textContent = CONFIG.eventTimeSummary;
+    document.getElementById("venue-name").textContent = CONFIG.venueName;
+    document.getElementById("venue-address").textContent = CONFIG.venueAddress;
+    document.getElementById("directions-btn").href = CONFIG.googleMapsLink;
+    document.getElementById("closing-line").textContent = CONFIG.closingLine;
+
+    document.getElementById("map-visual").onclick = () =>
+      window.open(CONFIG.googleMapsLink, "_blank", "noopener,noreferrer");
+
+    // Populate Events
+    const eventsTrack = document.getElementById("events-track");
+    CONFIG.events.forEach(ev => {
+      eventsTrack.innerHTML += `
+        <div class="event-card">
+          <div class="event-icon">${ev.icon}</div>
+          <div class="event-time">${ev.time}</div>
+          <div class="event-title">${ev.title}</div>
+          <div class="event-place">${ev.place}</div>
+        </div>
+      `;
+    });
+
+    // Populate Photos
+    const photosTrack = document.getElementById("photos-track");
+    CONFIG.photos.forEach(p => {
+      photosTrack.innerHTML += `
+        <div class="photo-card">
+          <img src="${p.src}" alt="${p.caption}" loading="lazy" />
+          <div class="photo-caption">${p.caption}</div>
+        </div>
+      `;
+    });
+
+    // ---- 1. Open Book Interaction ----
+    const bookBtn = document.getElementById("book-btn");
+    const coverScreen = document.getElementById("cover-screen");
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+
+    bookBtn.addEventListener("click", () => {
+      bookBtn.classList.add("opening");
+      musicBtn.style.display = "block";
+      music.play().catch(() => {});
+
+      setTimeout(() => {
+        coverScreen.classList.add("opened");
+        document.body.classList.remove("locked");
+        launchConfetti();
+      }, 650);
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) { music.play(); musicBtn.textContent = "♪"; }
+      else { music.pause(); musicBtn.textContent = "🔇"; }
+    });
+
+    // ---- 2. Pull-to-Reveal Tassel ----
+    const tasselBtn = document.getElementById("tassel-btn");
+    const scrollPaper = document.getElementById("scroll-paper");
+    const tasselHint = document.getElementById("tassel-hint");
+    let revealed = false;
+
+    tasselBtn.addEventListener("click", () => {
+      revealed = !revealed;
+      scrollPaper.classList.toggle("revealed", revealed);
+      tasselHint.textContent = revealed
+        ? `See you on ${CONFIG.eventDay}, ${CONFIG.eventDateNum} ${CONFIG.eventMonthYear}!`
+        : "Tap the tassel to unroll";
+      if (revealed) launchConfetti();
+    });
+
+    // ---- 3. Live Countdown ----
+    const targetTime = new Date(CONFIG.eventISO).getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ---- 4. Copy Address ----
+    document.getElementById("copy-btn").addEventListener("click", function () {
+      navigator.clipboard.writeText(`${CONFIG.venueName}, ${CONFIG.googleMapsLink}`).then(() => {
+        const old = this.textContent;
+        this.textContent = "Address Copied!";
+        setTimeout(() => this.textContent = old, 2000);
+      });
+    });
+
+    // ---- 5. Simple Confetti Burst ----
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#c9a84c", "#0f2942", "#7cb7e8", "#f6e5b4", "#ffffff"];
+      const pieces = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        r: 4 + Math.random() * 5,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        });
+        if (++frames < 130) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
